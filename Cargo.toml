@@ -1,0 +1,8 @@
+[package]
+name = "synxit-core"
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+description = "placeholder for the synxit project"
+
+[dependencies]
