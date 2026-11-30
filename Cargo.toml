@@ -2,7 +2,96 @@
 name = "synxit-core"
 version = "0.0.0"
 edition = "2024"
-license = "MIT"
-description = "placeholder for the synxit project"
+
+[profile.dev]
+opt-level = 1
+
 
 [dependencies]
+# macros
+const_env = "0.1"
+thiserror = { version = "2", default-features = false }
+zeroize = { version = "1.9.0", features = ["derive"] }
+serde = { features = [
+    "derive",
+    "alloc",
+], default-features = false, version = "1" }
+
+# Crypto
+aes-gcm = { version = "0.11.0", default-features = false, features = [
+    "alloc",
+    "aes",
+] }
+sha3 = "0"
+argon2 = { version = "0", default-features = false, features = ["alloc"] }
+ml-kem = { version = "0", default-features = false, features = ["alloc"] }
+ml-dsa = { version = "0", default-features = false, features = ["alloc"] }
+hkdf = "0"
+
+base64 = { version = "0", default-features = false, features = ["alloc"] }
+
+bytes = "1"
+
+futures = { features = [
+    "alloc",
+    "async-await",
+], default-features = false, version = "0.3" }
+
+serde_json = "1"
+parking_lot = "0.12"
+
+hickory-proto = { version = "0.26", default-features = false, features = [] }
+serde_with = { version = "3", default-features = false, features = [
+    "base64",
+    "hex",
+    "macros",
+] }
+sensitive-fmt = "0.3.0"
+hex = { version = "0", default-features = false, features = ["alloc"] }
+no-panic = "0.1.37"
+dont_panic = "0.1.0"
+http-body = "1.1.0"
+http = { version = "1.5.0", default-features = false }
+reqwest = { version = "0.13", default-features = false, features = [
+    "stream",
+    "blocking",
+    "http2",
+    "default-tls",
+], optional = true }
+utoipa = { version = "6", optional = true }
+rand_core = "0.10.1"
+
+
+[features]
+std = []
+openapi = ["utoipa", "std"]
+reqwest = ["dep:reqwest"]
+getrandom = ["dep:getrandom"]
+default = ["reqwest", "getrandom"]
+
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-time = "1.1"
+getrandom = { optional = true, version = "0.4", default-features = false, features = [
+    "wasm_js",
+] }
+
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+getrandom = { version = "0.4", default-features = false, features = [
+    "sys_rng",
+], optional = true }
+
+
+[dev-dependencies]
+# Tokio for async tests
+tokio = { version = "1", default-features = false, features = [
+    "macros",
+    "rt",
+    "sync",
+] }
+
+
+[lints.clippy]
+todo = "warn"
+unwrap = "deny"
